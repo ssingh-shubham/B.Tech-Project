@@ -1,0 +1,64 @@
+{
+  "image_model": {
+    "precision": 0.5653896961690885,
+    "recall": 0.856,
+    "f1_score": 0.6809864757358791,
+    "accuracy": 0.599,
+    "tp": 428,
+    "fp": 329,
+    "fn": 72,
+    "tn": 171,
+    "threshold": 0.6000000000000001
+  },
+  "text_model": {
+    "precision": 0.5206222012726844,
+    "recall": 0.9488831615120275,
+    "f1_score": 0.6723481966215188,
+    "accuracy": 0.5700878594249201,
+    "tp": 2209,
+    "fp": 2034,
+    "fn": 119,
+    "tn": 646,
+    "threshold": 0.6500000000000001
+  },
+  "fusion_model": {
+    "precision": 0.5255391600454029,
+    "recall": 0.926,
+    "f1_score": 0.6705286024619841,
+    "accuracy": 0.545,
+    "tp": 463,
+    "fp": 418,
+    "fn": 37,
+    "tn": 82,
+    "image_threshold": 0.6000000000000001,
+    "text_threshold": 0.6500000000000001,
+    "fusion_threshold": 0.6000000000000001,
+    "weights_both_high": [
+      0.5,
+      0.5
+    ],
+    "weights_img_high": [
+      0.7,
+      0.3
+    ],
+    "weights_txt_high": [
+      0.35,
+      0.65
+    ],
+    "weights_both_low": [
+      0.4,
+      0.6
+    ]
+  },
+  "improvements": {
+    "image_original_f1": 0.6625,
+    "image_optimized_f1": 0.6809864757358791,
+    "image_improvement": 0.018486475735879138,
+    "text_original_f1": 0.6535,
+    "text_optimized_f1": 0.6723481966215188,
+    "text_improvement": 0.01884819662151882,
+    "fusion_original_f1": 0.6651,
+    "fusion_optimized_f1": 0.6705286024619841,
+    "fusion_improvement": 0.005428602461984067
+  }
+}

@@ -1,0 +1,76 @@
+================================================================================
+VAPSI SYSTEM - QUICK START GUIDE
+================================================================================
+
+STEP 1: START BACKEND SERVER
+--------------------------------------------------------------------------------
+Open Command Prompt or PowerShell:
+
+    cd Backend
+    python -m uvicorn serve_pairs:app --host 127.0.0.1 --port 8000 --workers 1
+
+Wait until you see: "Uvicorn running on http://127.0.0.1:8000"
+KEEP THIS WINDOW OPEN!
+
+
+STEP 2: START FRONTEND SERVER
+--------------------------------------------------------------------------------
+Open a NEW Command Prompt or PowerShell window:
+
+    cd Frontend\VAPSI
+    python app.py
+
+Wait until you see: "Running on http://127.0.0.1:5000"
+KEEP THIS WINDOW OPEN!
+
+
+STEP 3: ACCESS THE APPLICATION
+--------------------------------------------------------------------------------
+Open your web browser and go to:
+    http://localhost:5000
+
+
+OR USE BATCH FILES (EASIER):
+--------------------------------------------------------------------------------
+Option A - Start Both:
+    Double-click: restart_servers_optimized.bat
+
+Option B - Start Separately:
+    Double-click: start_backend.bat    (wait 3 seconds)
+    Double-click: start_frontend.bat
+
+
+VERIFICATION:
+--------------------------------------------------------------------------------
+Check if servers are running:
+    - Backend:  http://localhost:8000  (should show JSON message)
+    - Frontend: http://localhost:5000  (should show VAPSI homepage)
+
+
+IMPORTANT NOTES:
+--------------------------------------------------------------------------------
+1. Always start Backend BEFORE Frontend
+2. Keep both terminal windows open while using the system
+3. If you see errors, check the terminal windows for details
+4. To stop servers: Close the terminal windows or press Ctrl+C
+
+
+TROUBLESHOOTING:
+--------------------------------------------------------------------------------
+Port already in use?
+    Get-Process python | Stop-Process -Force
+    Wait 2 seconds, then start again
+
+Backend not responding?
+    Check Backend terminal window for errors
+    Verify port 8000 is not blocked by firewall
+
+Frontend not responding?
+    Check Frontend terminal window for errors
+    Ensure Backend is running first
+
+
+================================================================================
+For detailed instructions, see: START_SERVERS.md
+================================================================================
+

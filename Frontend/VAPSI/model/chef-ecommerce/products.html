@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Chef's Corner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Chef's Corner</a>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="3d-room.html">3D Kitchen</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Products Header -->
+    <section class="products-header">
+        <div class="container">
+            <h1>Our Kitchen Equipment</h1>
+            <p>Browse our collection of professional kitchen tools and equipment</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All Items</button>
+                <button class="filter-btn" data-filter="cookware">Cookware</button>
+                <button class="filter-btn" data-filter="apparel">Apparel</button>
+                <button class="filter-btn" data-filter="tools">Tools</button>
+                <button class="filter-btn" data-filter="appliances">Appliances</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products-section">
+        <div class="container">
+            <div class="products-grid">
+                <!-- Cookware -->
+                <div class="product-card" data-category="cookware">
+                    <div class="product-image">
+                        <img src="assets/images/pan.jpg" alt="Non-stick Frying Pan">
+                    </div>
+                    <div class="product-info">
+                        <h3>Non-stick Frying Pan</h3>
+                        <p>$79.99</p>
+                        <a href="3d-room.html?item=pan" class="btn btn-secondary">View in 3D</a>
+                    </div>
+                </div>
+                <div class="product-card" data-category="cookware">
+                    <div class="product-image">
+                        <img src="assets/images/pot.jpg" alt="Stainless Steel Pot">
+                    </div>
+                    <div class="product-info">
+                        <h3>Stainless Steel Pot</h3>
+                        <p>$89.99</p>
+                        <a href="3d-room.html?item=pot" class="btn btn-secondary">View in 3D</a>
+                    </div>
+                </div>
+                <div class="product-card" data-category="cookware">
+                    <div class="product-image">
+                        <img src="assets/images/wok.jpg" alt="Professional Wok">
+                    </div>
+                    <div class="product-info">
+                        <h3>Professional Wok</h3>
+                        <p>$69.99</p>
+                        <a href="3d-room.html?item=wok" class="btn btn-secondary">View in 3D</a>
+                    </div>
+                </div>
+
+                <!-- Apparel -->
+                <div class="product-card" data-category="apparel">
+                    <div class="product-image">
+                        <img src="assets/images/apron.jpg" alt="Premium Chef Apron">
+                    </div>
+                    <div class="product-info">
+                        <h3>Premium Chef Apron</h3>
+                        <p>$49.99</p>
+                        <a href="3d-room.html?item=apron" class="btn btn-secondary">View in 3D</a>
+                    </div>
+                </div>
+                <div class="product-card" data-category="apparel">
+                    <div class="product-image">
+                        <img src="assets/images/chef-hat.jpg" alt="Professional Chef Hat">
+                    </div>
+                    <div class="product-info">
+                        <h3>Professional Chef Hat</h3>
+                        <p>$29.99</p>
+                        <a href="3d-room.html?item=hat" class="btn btn-secondary">View in 3D</a>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div class="product-card" data-category="tools">
+                    <div class="product-image">
+                        <img src="assets/images/chef-knife.jpg" alt="Professional Chef Knife">
+                    </div>
+                    <div class="product-info">
+                        <h3>Professional Chef Knife</h3>
+                        <p>$129.99</p>
+                        <a href="3d-room.html?item=knife" class="btn btn-secondary">View in 3D</a>
+                    </div>
+                </div>
+                <div class="product-card" data-category="tools">
+                    <div class="product-image">
+                        <img src="assets/images/cutting-board.jpg" alt="Wooden Cutting Board">
+                    </div>
+                    <div class="product-info">
+                        <h3>Wooden Cutting Board</h3>
+                        <p>$59.99</p>
+                        <a href="3d-room.html?item=board" class="btn btn-secondary">View in 3D</a>
+                    </div>
+                </div>
+                <div class="product-card" data-category="tools">
+                    <div class="product-image">
+                        <img src="assets/images/spatula.jpg" alt="Silicone Spatula Set">
+                    </div>
+                    <div class="product-info">
+                        <h3>Silicone Spatula Set</h3>
+                        <p>$24.99</p>
+                        <a href="3d-room.html?item=spatula" class="btn btn-secondary">View in 3D</a>
+                    </div>
+                </div>
+
+                <!-- Appliances -->
+                <div class="product-card" data-category="appliances">
+                    <div class="product-image">
+                        <img src="assets/images/mixer.jpg" alt="Professional Stand Mixer">
+                    </div>
+                    <div class="product-info">
+                        <h3>Professional Stand Mixer</h3>
+                        <p>$349.99</p>
+                        <a href="3d-room.html?item=mixer" class="btn btn-secondary">View in 3D</a>
+                    </div>
+                </div>
+                <div class="product-card" data-category="appliances">
+                    <div class="product-image">
+                        <img src="assets/images/oven.jpg" alt="Convection Oven">
+                    </div>
+                    <div class="product-info">
+                        <h3>Convection Oven</h3>
+                        <p>$499.99</p>
+                        <a href="3d-room.html?item=oven" class="btn btn-secondary">View in 3D</a>
+                    </div>
+                </div>
+                <div class="product-card" data-category="appliances">
+                    <div class="product-image">
+                        <img src="assets/images/blender.jpg" alt="High-Power Blender">
+                    </div>
+                    <div class="product-info">
+                        <h3>High-Power Blender</h3>
+                        <p>$199.99</p>
+                        <a href="3d-room.html?item=blender" class="btn btn-secondary">View in 3D</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>Chef's Corner</h2>
+                    <p>Equipping kitchens with professional tools since 2010</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="3d-room.html">3D Kitchen</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><img src="assets/images/instagram.png" alt="Instagram"></a>
+                        <a href="#" class="social-icon"><img src="assets/images/youtube.png" alt="YouTube"></a>
+                        <a href="#" class="social-icon"><img src="assets/images/linkedin.png" alt="LinkedIn"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Chef's Corner. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>

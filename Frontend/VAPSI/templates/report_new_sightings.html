@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Report Sighting - Missing Persons Finder</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}" />
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .page-header {
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/static/images/background.jpg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 60px 0;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .form-container {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      margin-bottom: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('index') }}">
+      <i class="fas fa-search me-2"></i>VAPSI
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link active" href="{{ url_for('index') }}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('register_missing') }}">Register Missing Person</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('list_missing') }}">List Missing</a>
+      </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('report_sighting') }}">Report Sighting</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('about_us') }}">About Us</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Form -->
+<form method="POST" action="{{ url_for('report_sighting') }}" enctype="multipart/form-data">
+  <header class="page-header">
+    <div class="container">
+      <h1 class="display-4 fw-bold">Report a Sighting</h1>
+      <p class="lead">Provide as much detail as possible to help with identification</p>
+    </div>
+  </header>
+
+  <section class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="form-container">
+          <h3 class="mb-4">Sighting Details</h3>
+
+          <div class="mb-3">
+            <label for="personName" class="form-label">Name of Person</label>
+            <input type="text" class="form-control" id="personName" name="person_name" required />
+          </div>
+
+          <div class="mb-3">
+            <label for="dateTime" class="form-label">Date & Time of Sighting*</label>
+            <input type="datetime-local" class="form-control" id="dateTime" name="sighting_datetime" required />
+          </div>
+
+          <div class="mb-3">
+            <label for="location" class="form-label">Location of Sighting*</label>
+            <input type="text" class="form-control" id="location" name="location" required placeholder="Address, city, landmark, etc." />
+          </div>
+
+          <div class="mb-3">
+            <label for="description" class="form-label">Description*</label>
+            <textarea class="form-control" id="description" name="description" rows="4" required placeholder="Details of what you saw (clothing, behavior, direction, etc.)"></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label for="photo" class="form-label">Upload Photo</label>
+            <input type="file" class="form-control" id="photo" name="photo" accept="image/*" />
+          </div>
+
+          <h4 class="mt-5">Your Contact</h4>
+          <p class="text-muted">We may contact you for clarification if needed. You can remain anonymous.</p>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label for="reporterName" class="form-label">Your Name</label>
+              <input type="text" class="form-control" id="reporterName" name="reporter_name" />
+            </div>
+            <div class="col-md-6">
+              <label for="reporterEmail" class="form-label">Email</label>
+              <input type="email" class="form-control" id="reporterEmail" name="email" />
+            </div>
+          </div>
+
+          <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-primary btn-lg">
+              <i class="fas fa-check-circle me-2"></i>Submit Sighting
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</form>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+          <div class="row">
+              <div class="col-md-4 mb-4 mb-md-0">
+                  <h5>Missing Persons Finder</h5>
+                  <p>Using advanced facial recognition technology to help find missing persons and reconnect families.</p>
+              </div>
+              <div class="col-md-4 mb-4 mb-md-0">
+                  <h5>Quick Links</h5>
+                  <ul class="list-unstyled">
+                      <li><a href="/" class="text-white">Home</a></li>
+                      <li><a href="{{ url_for('list_missing') }}">View Missing List</a></li>
+                      <li><a href="{{ url_for('register_missing') }}">Register a Missing Person</a></li>
+                      <li> <a href="{{ url_for('report_sighting') }}">Report Sighting</a></li>
+                  </ul>
+              </div>
+              <div class="col-md-4">
+                  <h5>Contact</h5>
+                  <ul class="list-unstyled">
+                      <li><i class="fas fa-envelope me-2"></i> support@VAPSI.org</li>
+                      <li><i class="fas fa-phone me-2"></i> +91 8818999906</li>
+                      <li><i class="fas fa-map-marker-alt me-2"></i> Symbiosis Institute of Technology, Pune</li>
+                  </ul>
+              </div>
+          </div>
+          <hr class="mt-4 mb-4 bg-light">
+          <div class="text-center">
+              <p class="mb-0">&copy; 2025 Missing Persons Finder. All rights reserved.</p>
+          </div>
+      </div>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

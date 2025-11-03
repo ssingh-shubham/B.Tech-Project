@@ -1,0 +1,19 @@
+# Frontend Dependencies
+three.js==0.152.2  # 3D library for creating and displaying 3D computer graphics
+GLTFLoader  # Three.js module for loading GLTF/GLB 3D models
+OrbitControls  # Three.js module for camera controls
+
+# Development Tools (optional)
+# live-server  # Simple development HTTP server with live reload capability
+# webpack  # Module bundler for JavaScript applications
+# babel  # JavaScript compiler for using next generation JavaScript
+
+# Assets
+# The project requires various image assets:
+# - Hero background image
+# - Product images
+# - Icon images for features and social media
+# - 3D models in GLB/GLTF format for kitchen items
+
+# Fonts
+# Montserrat (loaded via Google Fonts in HTML)

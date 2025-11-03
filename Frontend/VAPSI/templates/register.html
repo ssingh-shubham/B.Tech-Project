@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Missing Person - Missing Persons Finder</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/static/images/background.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .form-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+        .form-label {
+            font-weight: 600;
+        }
+        .footer {
+            background-color: #343a40;
+            color: white;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+        .photo-upload-area {
+            border: 2px dashed #dee2e6;
+            border-radius: 5px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .photo-preview {
+            max-width: 100%;
+            max-height: 200px;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!--Nav-->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="fas fa-search me-2"></i>VAPSI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('index') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('register_missing') }}">Register Missing Person</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('list_missing') }}">List Missing </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('report_sighting') }}">Report Sighting</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('about_us') }}">About Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Register a Missing Person</h1>
+            <p class="lead">Provide detailed information to help in the search process</p>
+        </div>
+    </header>
+
+    <!-- Registration Form -->
+    <section class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="form-container">
+                    <form id="registerForm" method="POST" enctype="multipart/form-data" action="{{ url_for('register_missing') }}">
+                        <!-- Personal Information -->
+                        <h3 class="mb-4">Personal Information</h3>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="firstName" class="form-label">First Name*</label>
+                                <input type="text" class="form-control" id="firstName" name="first_name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="lastName" class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="lastName" name="last_name" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label for="gender" class="form-label">Gender*</label>
+                                <select class="form-select" id="gender" name="gender" required>
+                                    <option value="" selected disabled>Select gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="age" class="form-label">Age</label>
+                                <input type="number" class="form-control" id="age" name="age" min="0" max="120" required>
+                            </div>
+            
+                        </div>
+                        <div class="mb-3">
+                            <label for="physicalDescription" class="form-label">Physical Description</label>
+                            <input type="text" class="form-control" id="physicalDescription" name="physicalDescription" required>
+                          </div>
+                          
+
+                 
+
+                        <!-- Last Seen Information -->
+                        <h3 class="mb-4 mt-4">Last Seen Information</h3>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="lastSeenDate" class="form-label">Last Seen Date*</label>
+                                <input type="date" class="form-control" id="lastSeenDate" name="last_seen_date" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="lastSeenTime" class="form-label">Last Seen Time (Approximate)</label>
+                                <input type="time" class="form-control" id="lastSeenTime" name="last_seen_time" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="lastSeenLocation" class="form-label">Last Seen Location*</label>
+                            <input type="text" class="form-control" id="lastSeenLocation" name="last_seen_location" placeholder="Address, area, or description of location" required>
+                        </div>
+                        
+
+
+
+                        
+                        <!-- Contact Information -->
+                        <h3 class="mb-4 mt-4">Contact Information</h3>
+                        <div class="mb-3">
+                            <label for="reporterName" class="form-label">Your Name*</label>
+                            <input type="text" class="form-control" id="reporterName" name="reporter_name" required>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="Phone" class="form-label">Phone Number*</label>
+                                <input type="text" class="form-control" id="Phone" name="phone" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="Email" class="form-label">Email Address*</label>
+                                <input type="email" class="form-control" id="Email" name="email" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="relationship" class="form-label">Relationship to Missing Person*</label>
+                            <select class="form-select" id="relationship" name="relationship" required>
+                                <option value="" selected disabled>Select relationship</option>
+                                <option value="Parent">Parent</option>
+                                <option value="Sibling">Sibling</option>
+                                <option value="Child">Child</option>
+                                <option value="Spouse">Spouse</option>
+                                <option value="Other Family">Other Family</option>
+                                <option value="Friend">Friend</option>
+                                <option value="Law Enforcement">Law Enforcement</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <!-- Photos Section -->
+                        <h3 class="mb-4 mt-4">Photos</h3>
+                    
+                        <!-- Primary Photo -->
+                        <div class="mb-3">
+                            <label class="form-label">Primary Photo* (Face clearly visible)</label>
+                            <div class="photo-upload-area">
+                                <input type="file" class="form-control" id="primaryPhoto" name="primary_photo" accept="image/*" required onchange="previewImage(this, 'primaryPhotoPreview')">
+                                <img id="primaryPhotoPreview" class="photo-preview" alt="Primary photo preview" style="max-width: 100px; display: none; margin-top: 10px;">
+                            </div>
+                        </div>
+                    
+                        <!-- Additional Photos -->
+                        <div class="mb-3">
+                            <label class="form-label">Additional Photos (Up to 3)</label>
+                            <div class="photo-upload-area">
+                                <input type="file" class="form-control" id="additionalPhotos" name="additional_photos" accept="image/*" multiple onchange="previewMultipleImages(this)">
+                                <div id="additionalPhotosPreview" class="d-flex flex-wrap gap-2 mt-2"></div>
+                            </div>
+                        </div>
+                    
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="consentCheck" name="consent" required>
+                            <label class="form-check-label" for="consentCheck">
+                                I confirm that all information provided is accurate to the best of my knowledge, and I give consent for this information to be shared with relevant authorities and used for the purpose of finding the missing person.
+                            </label>
+                        </div>
+
+                        
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                          <i class="fas fa-paper-plane me-2"></i>Submit Registration
+                        </button>
+                        
+                        <script>
+                            // For primary photo preview
+                            function previewImage(input, previewId) {
+                                var file = input.files[0];
+                                if (file) {
+                                    var reader = new FileReader();
+                                    reader.onload = function(e) {
+                                        var preview = document.getElementById(previewId);
+                                        preview.src = e.target.result;
+                                        preview.style.display = 'block';
+                                    };
+                                    reader.readAsDataURL(file);
+                                }
+                            }
+                        
+                            // For additional photo previews (up to 3)
+                            function previewMultipleImages(input) {
+                                var files = input.files;
+                                var previewContainer = document.getElementById('additionalPhotosPreview');
+                                previewContainer.innerHTML = ''; // Clear previous previews
+                        
+                                // Limit to 3 files
+                                var limit = 3;
+                                var filesToPreview = Array.from(files).slice(0, limit);
+                        
+                                filesToPreview.forEach(function(file) {
+                                    var reader = new FileReader();
+                                    reader.onload = function(e) {
+                                        var img = document.createElement('img');
+                                        img.src = e.target.result;
+                                        img.classList.add('photo-preview');
+                                        img.style.width = '100px';  // Set a fixed size for the preview
+                                        img.style.height = '100px';  // Set a fixed size for the preview
+                                        previewContainer.appendChild(img);
+                                    };
+                                    reader.readAsDataURL(file);
+                                });
+                            }
+                        </script>
+                        
+                        
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5>Missing Persons Finder</h5>
+                    <p>Using advanced facial recognition technology to help find missing persons and reconnect families.</p>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/" class="text-white">Home</a></li>
+                        <li><a href="{{ url_for('list_missing') }}">View Missing List</a></li>
+                        <li><a href="{{ url_for('register_missing') }}">Register a Missing Person</a></li>
+                        <li> <a href="{{ url_for('report_sighting') }}">Report Sighting</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-envelope me-2"></i> support@VAPSI.org</li>
+                        <li><i class="fas fa-phone me-2"></i> +91 8818999906</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Symbiosis Institute of Technology, Pune</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4 mb-4 bg-light">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 Missing Persons Finder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+       

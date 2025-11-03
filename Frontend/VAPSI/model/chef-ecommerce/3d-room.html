@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Kitchen | Chef's Corner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/3d-room.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Chef's Corner</a>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="3d-room.html" class="active">3D Kitchen</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 3D Room Instructions -->
+    <div class="instructions">
+        <div class="container">
+            <h1>Interactive 3D Kitchen</h1>
+            <p>Click on items to view details. Use mouse to navigate around the kitchen.</p>
+            <div class="controls">
+                <div class="control">
+                    <span class="key">Left Click + Drag</span>
+                    <span class="action">Rotate View</span>
+                </div>
+                <div class="control">
+                    <span class="key">Right Click + Drag</span>
+                    <span class="action">Pan View</span>
+                </div>
+                <div class="control">
+                    <span class="key">Scroll</span>
+                    <span class="action">Zoom In/Out</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3D Scene Container -->
+    <div id="scene-container"></div>
+
+    <!-- Item Modal -->
+    <div id="item-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2 id="modal-title">Item Name</h2>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modal-image" src="/placeholder.svg" alt="Product Image">
+                </div>
+                <div class="modal-details">
+                    <p id="modal-description">Item description goes here.</p>
+                    <p class="modal-price" id="modal-price">$0.00</p>
+                    <button class="btn btn-primary">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="spinner"></div>
+        <p>Loading 3D Kitchen...</p>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>Chef's Corner</h2>
+                    <p>Equipping kitchens with professional tools since 2010</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="3d-room.html">3D Kitchen</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><img src="assets/images/instagram.png" alt="Instagram"></a>
+                        <a href="#" class="social-icon"><img src="assets/images/youtube.png" alt="YouTube"></a>
+                        <a href="#" class="social-icon"><img src="assets/images/linkedin.png" alt="LinkedIn"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Chef's Corner. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Three.js Scripts -->
+    <script src="js/three.min.js"></script>
+    <script src="js/GLTFLoader.js"></script>
+    <script src="js/OrbitControls.js"></script>
+    <script src="js/3d-room.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
